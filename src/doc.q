@@ -305,7 +305,7 @@ wrap:{x,y,x};
  };
 .md.return:{[items;text]
     md:enlist H3 "Return";
-    md,:("* **Type**: ";"* **Description**: "),'("," sv string items`types;text);
+    md,:("* **Type(s)**: ";"* **Description**: "),'("," sv string items`types;text);
     md
  };
 .md.example:{[items;text] ("```q";text;"```")};
@@ -327,7 +327,7 @@ genFuncMD:{[fdoc]
     md,:.md.example[();syntax];
 
     if[`param in tags;
-        md,:(H3 "Parameters";"|Parameter|Type|Description|";"|-|-|-|");
+        md,:(H3 "Parameters";"|Parameter|Type(s)|Description|";"|-|-|-|");
         md,:exec md from fdoc where tag=`param
     ];
     md,:raze exec md from fdoc where tag=`return;
